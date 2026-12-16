@@ -54,7 +54,7 @@
    <div  class="dashbord-card">
 
        <h3>Today's Revenue</h3>
-       <p>R2450.00</p>
+       <p id="completed-revenue">R0.00</p>
 
    </div>
 
@@ -188,9 +188,14 @@
 </section>
 
 
-<form id="bookings">
+
+<section id="bookings">
+
+
+<h2>Bookings</h2>
+
+<form id="booking-form">
      
-    <h2>Bookings</h2>
 
     <label for="booking-customer">Customer</label>
     <select name="booking-customer" id="booking-customer" required>
@@ -209,7 +214,7 @@
     <label for="booking-service">Service</label>
     <select name="booking-service" id="booking-service" required>
           <option value="">Select Service</option>
-          <option value="service-1">Full Wash -R100</option>
+          <option value="100">Full Wash -R100</option>
 
     </select>
 
@@ -223,7 +228,30 @@
 
     >
 
+
+    <label for="booking-time">Time</label>
+    <input 
+        type="time"
+        id="booking-time"
+        name="booking-time"
+        required
+
+    >
+
+
+    <button type="submit">Creating Booking</button>
+
 </form>
+
+<p id="booking-message"></p>
+
+</section>
+ 
+
+<p id="booking-message"></p>
+
+<h3>Booking list</h3>
+<ul id="booking-list"></ul>
 
 </main>
     

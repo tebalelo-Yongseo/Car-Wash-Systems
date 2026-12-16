@@ -1,26 +1,31 @@
 <?php
-$host = "localhost";
-$dbname = "car_wash_db";
+//Database connection details
+$servername = "localhost";
 $username = "root";
 $password = "BtnChkPass";
+$dbname = "car_wash_db";
+$port =  3307;
 
 
-try {
 
-     $pdo = new PDO(
-        "mysql:host=$host;port=3307;dbname=$dbname;
-        charset=utf8mb4",
-              $username,
-              $password,
-     );
+//Create database connection 
 
-   $pdo->
-   setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-   
-   echo "Cash Wash Systems is connected to MySQL!";
+$conn = mysqli_connect(
+        $servername,
+        $username,
+        $password,
+        $dbname,
+        $port
+        );
 
-}catch(PDOException $error){
-    echo "Database connection failed"  . $error->getMessage();
+
+//Check database connection
+if(!$conn){
+    die("Database connection failed: " . mysqli_connect_error());
 }
+
+//Set character endcoding 
+mysqli_set_charset($conn, "utf8mb4");
+
 
 ?>

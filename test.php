@@ -1,5 +1,7 @@
 <?php
-  echo "Cash Wash Systems PHP is working";
+  require_once "db.php";
+
+  echo "Database connection successful!";
 
 
 ?>
